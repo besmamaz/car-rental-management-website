@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facture de Réservation de Test</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f9f9f9;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        .invoice-container {
+            width: 80%;
+            margin: 50px auto;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #4CAF50;
+            font-size: 32px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #4CAF50;
+            padding-bottom: 10px;
+        }
+
+        section {
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: #333;
+            font-size: 24px;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #4CAF50;
+            padding-bottom: 5px;
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.6;
+            margin: 5px 0;
+        }
+
+        .client-info p, .reservation-info p {
+            background-color: #f4f4f4;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        .client-info p span, .reservation-info p span {
+            font-weight: bold;
+            color: #4CAF50;
+        }
+
+        .invoice-container .button-container {
+            text-align: center;
+        }
+
+        .invoice-container .button-container button {
+            background-color: #4CAF50;
+            color: #fff;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        .invoice-container .button-container button:hover {
+            background-color: #45a049;
+        }
+
+        @media (max-width: 768px) {
+            .invoice-container {
+                width: 90%;
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            h2 {
+                font-size: 20px;
+            }
+
+            p {
+                font-size: 16px;
+            }
+        }
+    </style>
+         <script>
+            // Function to print the content of the page
+            function printReservation() {
+                window.print();
+            }
+        </script>
+</head>
+<body>
+    <div class="invoice-container">
+        <h1>Facture de Réservation de Test</h1>
+
+        <section class="client-info">
+            <h2>Informations du Client</h2>
+            <p>Nom : <span th:text="${seanceTest.client.firstName}"></span></p>
+            <p>Nom : <span th:text="${seanceTest.client.lastName}"></span></p>
+            <p>Nom : <span th:text="${seanceTest.client.email}"></span></p>
+            
+        </section>
+
+        <section class="reservation-info">
+            <h2>Informations de la Réservation</h2>
+            <p>Voiture : <span th:text="${seanceTest.voiture.marque} + ' ' + ${seanceTest.voiture.modele}"></span></p>
+            <p>Date du Test : <span th:text="${#dates.format(seanceTest.dateTest, 'yyyy-MM-dd')}"></span></p>
+            <p>Heure du Test : <span th:text="${seanceTest.timeTest}"></span></p>
+        </section>
+
+        <div class="button-container">
+                   <!-- Button to print the reservation -->
+        <button onclick="printReservation()">Imprimer la Réservation</button>
+        </div>
+    </div>
+</body>
+</html>

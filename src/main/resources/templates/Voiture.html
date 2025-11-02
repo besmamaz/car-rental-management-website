@@ -1,0 +1,35 @@
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Détails de la Voiture</title>
+    <link rel="stylesheet" href="/css/styles.css"> <!-- Update this link as needed -->
+</head>
+<body>
+    <header>
+        <h1>Détails de la Voiture</h1>
+        <nav>
+            <ul>
+                <li><a href="/client-dashboard">Home</a></li>
+                <li><a href="/client-dashboard">Catalogue</a></li>
+                <li><a href="/logout">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section>
+        <div class="voiture-details">
+            <img th:src="${voiture.imageUrl}" alt="Image Voiture">
+            <h2 th:text="${voiture.marque} + ' ' + ${voiture.modele}"></h2>
+            <p>Description: <span th:text="${voiture.description}"></span></p>
+            <p>Prix: <span th:text="${voiture.prix}"></span> €</p>
+            <p>Options disponibles:</p>
+            <ul>
+                <li th:each="option : ${options}" th:text="${option.name}"></li>
+            </ul>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 AutoCatalogue. Tous droits réservés.</p>
+    </footer>
+</body>
+</html>

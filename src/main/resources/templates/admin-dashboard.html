@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="sidebar">
+  <h2>Admin Dashboard</h2>
+  <a href="#"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+  <a href="#"><i class="fas fa-cogs"></i> Settings</a>
+  <a href="/voiture/create"><i class="fas fa-car"></i> Create Voiture</a>
+</div>
+<div class="dashboard-content">
+  <h1>Manage Catalogues & Options</h1>
+  <div class="card-container">
+    <!-- Form for Catalogue -->
+    <div class="card">
+      <h2>Create Catalogue</h2>
+      <form action="/catalogue/create" method="POST">
+        <input type="text" name="nom" placeholder="Catalogue Name" required>
+        <button type="submit">Create</button>
+      </form>
+    </div>
+    <!-- Form for Options -->
+    <div class="card">
+      <h2>Create Option</h2>
+      <form action="/option/create" method="POST">
+        <input type="text" name="name" placeholder="Option Name" required>
+        <button type="submit">Create</button>
+      </form>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Car List</title>
+</head>
+<body>
+
+<h1>Car List</h1>
+
+<!-- Table to display the list of cars -->
+<table border="1">
+    <thead>
+    <tr>
+        <th>Brand</th>
+        <th>Model</th>
+        <th>Price</th>
+        <th>Description</th>
+        <th>Image</th>
+        <th>Catalogue</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <!-- Loop through each car in 'voitures' and display its details -->
+    <tr th:each="voiture : ${voitures}">
+        <td th:text="${voiture.marque}"></td>   <!-- Brand -->
+        <td th:text="${voiture.modele}"></td>   <!-- Model -->
+        <td th:text="${voiture.prix}"></td>     <!-- Price -->
+        <td th:text="${voiture.description}"></td>  <!-- Description -->
+        <td><img th:src="${voiture.imageUrl}" alt="Car Image" width="100"></td>  <!-- Image -->
+        <td th:text="${voiture.catalogue.nom}"></td> <!-- Catalogue Name -->
+        <td>
+            <!-- Links for editing and deleting the car -->
+            <a th:href="@{/voiture/update/{id}(id=${voiture.id})}">Edit</a> |
+
+            <form th:action="@{/voiture/delete/{id}(id=${voiture.id})}" method="POST" style="display:inline;">
+                <button type="submit" >Delete</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<!-- Link to create a new car -->
+<a th:href="@{/voiture/create}">Create New Car</a>
+
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Voiture</title>
+</head>
+<body>
+<h1>Update Voiture</h1>
+
+<form th:action="@{/voiture/update/{id}(id=${voiture.id})}" method="POST">
+    <!-- Car Name, Model, Price, etc. -->
+    <label for="marque">Brand:</label>
+    <input type="text" id="marque" name="marque" th:value="${voiture.marque}" required><br><br>
+
+    <label for="modele">Model:</label>
+    <input type="text" id="modele" name="modele" th:value="${voiture.modele}" required><br><br>
+
+    <label for="prix">Price:</label>
+    <input type="number" id="prix" name="prix" th:value="${voiture.prix}" required><br><br>
+
+    <label for="description">Description:</label>
+    <input type="text" id="description" name="description" th:value="${voiture.description}"><br><br>
+
+    <label for="imageUrl">Image URL:</label>
+    <input type="text" id="imageUrl" name="imageUrl" th:value="${voiture.imageUrl}"><br><br>
+
+    <!-- Catalogue Dropdown -->
+    <label for="catalogue">Select Catalogue:</label>
+
+    <select id="catalogue" name="catalogue.id" required>
+        <option value="" disabled>Select a catalogue</option>
+        <th:block th:each="catalogue : ${catalogues}">
+            <option th:value="${catalogue.id}" th:text="${catalogue.nom}"
+                    th:selected="${catalogue.id == voiture.catalogue.id}"></option>
+        </th:block>
+    </select>
+
+    <br><br>
+
+    <button type="submit">Update Voiture</button>
+</form>
+
+<br>
+<a href="/voitures">Back to Voiture List</a>
+</body>
+</html>

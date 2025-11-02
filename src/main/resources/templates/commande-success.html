@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facture</title>
+    <link rel="stylesheet" th:href="@{/style/facture.css}">
+    
+</head>
+<body>
+    <div class="invoice-container">
+        <h1>Invoice</h1>
+
+        <section class="client-info">
+            <h2>Informations du client</h2>
+            <p>Nom : <span th:text="${commande.user.firstName} + ' ' + ${commande.user.lastName}"></span></p>
+            <p>Email : <span th:text="${commande.user.email}"></span></p>
+            <p>Téléphone : <span th:text="${commande.user.phone}"></span></p>
+        </section>
+
+        <section class="order-info">
+            <h2>Informations de la commande</h2>
+            <p>Voiture : <span th:text="${commande.voiture.marque} + ' ' + ${commande.voiture.modele}"></span></p>
+            <p>Prix total : <span th:text="${commande.prixTotal}"></span> €</p>
+            <p>Date de commande : <span th:text="${commande.dateCommande}"></span></p>
+            <p>Statut : <span th:text="${commande.statusCommande}"></span></p>
+            <p>Acompte : <span th:text="${commande.acompte}"></span> €</p>
+        </section>
+
+        <section class="delivery-info">
+            <h2>Adresse de livraison</h2>
+            <p>Wilaya : <span th:text="${commande.detailsCommande.wilaya}"></span></p>
+            <p>Commune : <span th:text="${commande.detailsCommande.commune}"></span></p>
+            <p>Téléphone : <span th:text="${commande.detailsCommande.tel}"></span></p>
+            <p>Date de livraison : <span th:text="${commande.detailsCommande.dateLivraison}"></span></p>
+        </section>
+
+        <section class="payment-info">
+            <h2>Informations de paiement</h2>
+            <p>Numéro de carte : ****-****-****-<span th:text="${commande.paiement.numCarteBancaire.substring(12)}"></span></p>
+            <p>Date d'expiration : <span th:text="${commande.paiement.dateExpirationCarte}"></span></p>
+        </section>
+
+        <!-- Bouton de téléchargement -->
+        <div class="button-container">
+            <!-- Button to print the reservation -->
+            <button onclick="printReservation()">Imprimer la Réservation</button>
+        </div>
+    </div>
+</body>
+</html>

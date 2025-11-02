@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create New Car</title>
+</head>
+<body>
+<h1>Create a New Car (Voiture)</h1>
+
+<form action="/voiture/create" method="POST">
+  <!-- Car Name, Model, Price, etc. -->
+  <label for="marque">Brand:</label>
+  <input type="text" id="marque" name="marque" placeholder="Enter car brand" required><br><br>
+
+  <label for="modele">Model:</label>
+  <input type="text" id="modele" name="modele" placeholder="Enter car model" required><br><br>
+
+  <label for="prix">Price:</label>
+  <input type="number" id="prix" name="prix" placeholder="Enter car price" required><br><br>
+
+  <label for="description">Description:</label>
+  <input type="text" id="description" name="description" placeholder="Enter car description"><br><br>
+
+  <label for="imageUrl">Image URL:</label>
+  <input type="text" id="imageUrl" name="imageUrl" placeholder="Enter car image URL"><br><br>
+
+  <!-- Catalogue Dropdown -->
+  <label for="catalogue">Select Catalogue:</label>
+  <select id="catalogue" name="catalogue.id" required>
+    <option value="" disabled selected>Select a catalogue</option>
+    <th:block th:each="catalogue : ${catalogues}">
+      <option th:value="${catalogue.id}" th:text="${catalogue.nom}"></option>
+    </th:block>
+  </select><br><br>
+  <label for="optionsVoiture">Select Options:</label><br>
+  <th:block th:each="option : ${allOptions}">
+    <input type="checkbox" id="option_${option.id}" name="options" value="${option.id}" th:value="${option.id}">
+    <label for="option_${option.id}" th:text="${option.name}"></label><br>
+  </th:block><br>
+
+  <button type="submit">Create Car</button>
+</form>
+
+</body>
+</html>

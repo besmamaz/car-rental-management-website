@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* General reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+        }
+
+        /* Sidebar styles */
+        .sidebar {
+            width: 250px;
+            background-color: #2c3e50;
+            color: white;
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            padding-top: 20px;
+            padding-left: 10px;
+        }
+
+        .sidebar h2 {
+            color: white;
+            margin-bottom: 30px;
+            font-size: 24px;
+        }
+
+        .sidebar a {
+            color: white;
+            padding: 15px;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .sidebar a:hover {
+            background-color: #34495e;
+        }
+
+        /* Dashboard content */
+        .dashboard-content {
+            margin-left: 250px;
+            padding: 20px;
+            width: 100%;
+        }
+
+        .dashboard-content h1 {
+            font-size: 32px;
+            color: #34495e;
+            margin-bottom: 30px;
+        }
+
+        /* Card container */
+        .card-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .card {
+            background-color: #ecf0f1;
+            padding: 20px;
+            margin: 10px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 250px;
+            text-align: center;
+        }
+
+        .card h2 {
+            margin-bottom: 15px;
+            font-size: 20px;
+            color: #34495e;
+        }
+
+        .card p {
+            font-size: 24px;
+            font-weight: bold;
+            color: #27ae60;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 200px;
+            }
+
+            .card-container {
+                justify-content: center;
+            }
+
+            .card {
+                width: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="sidebar">
+    <h2>Marketing Dashboard</h2>
+    <a href="#"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+    <a href="#"><i class="fas fa-clipboard-list"></i> Tests</a>
+    <a href="#"><i class="fas fa-users"></i> Users</a>
+    <a href="#"><i class="fas fa-cogs"></i> Settings</a>
+    <a href="/statistics"><i class="fas fa-cogs"></i>Statistics</a>
+    <a href="/voiture/create"><i class="fas fa-car"></i> Create Voiture</a>
+</div>
+
+<div class="dashboard-content">
+    <h1>Admin Dashboard</h1>
+
+    <div class="card-container">
+        <!-- Catalogue Creation Form -->
+        <div class="card">
+            <h2>Create New Catalogue</h2>
+            <form action="/catalogue/create" method="POST">
+                <label for="catalogue-name">Catalogue Name:</label><br>
+                <input type="text" id="catalogue-name" name="nom" placeholder="Enter catalogue name" required>
+                <br><br>
+                <button type="submit">Create Catalogue</button>
+            </form>
+        </div>
+
+        <!-- Option Creation Form -->
+        <div class="card">
+            <h2>Create New Option</h2>
+            <form action="/option/create" method="POST">
+                <label for="option-name">Option Name:</label><br>
+                <input type="text" id="option-name" name="name" placeholder="Enter option name" required>
+                <br><br>
+                <br><br>
+                <button type="submit">Create Option</button>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>

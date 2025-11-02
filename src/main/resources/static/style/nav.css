@@ -1,0 +1,81 @@
+/* Global styles */
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f7f7f7;
+}
+
+/* Navbar container */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.6); /* Transparent black background */
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* Navbar logo */
+.navbar .logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Navbar links container */
+.navbar .links {
+    display: flex;
+    gap: 30px;
+}
+
+/* Navbar links */
+.navbar .links a {
+    text-decoration: none;
+    color: white;
+    font-size: 18px;
+    font-weight: 500;
+    text-transform: uppercase;
+    transition: all 0.3s ease-in-out;
+}
+
+/* Navbar link hover effect */
+.navbar .links a:hover {
+    color: #ff6f61; /* Change to a creative color on hover */
+    transform: translateY(-3px); /* Slight upward animation */
+}
+
+/* Navbar link active state */
+.navbar .links a.active {
+    color: #ff6f61; /* Active link color */
+    font-weight: bold;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        align-items: center;
+        padding: 15px;
+    }
+
+    .navbar .logo {
+        margin-bottom: 10px;
+    }
+
+    .navbar .links {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .navbar .links a {
+        font-size: 20px;
+    }
+}

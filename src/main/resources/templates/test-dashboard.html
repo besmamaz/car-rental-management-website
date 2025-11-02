@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <style>/* General reset */
+        /* General reset */
+ * {
+     margin: 0;
+     padding: 0;
+     box-sizing: border-box;
+ }
+ 
+ body {
+     font-family: Arial, sans-serif;
+     background-color: #f4f4f4;
+     display: flex;
+     height: 100vh;
+ }
+ 
+ /* Sidebar styles */
+ .sidebar {
+     width: 200px;
+     background-color: #2c3e50;
+     color: white;
+     position: fixed;
+     top: 0;
+     left: 0;
+     height: 100vh;
+     padding-top: 20px;
+     padding-left: 10px;
+ }
+ 
+ .sidebar h2 {
+     color: white;
+     margin-bottom: 30px;
+     font-size: 24px;
+ }
+ 
+ .sidebar a {
+     color: white;
+     padding: 15px;
+     text-decoration: none;
+     display: block;
+     margin-bottom: 15px;
+     font-size: 18px;
+ }
+ 
+ .sidebar a:hover {
+     background-color: #34495e;
+ }
+ /* Styling for the "Tests" link */
+ .sidebar a:nth-child(2) { /* Assuming it's the second link in the sidebar */
+     background-color: #7f8c8d; /* Gray background */
+     color: white; /* Text color */
+     border-radius: 5px; /* Optional rounded corners */
+     padding: 10px;
+     text-decoration: none;
+ }
+ 
+ 
+ 
+ /* Dashboard content */
+ .dashboard-content {
+     margin-left: 250px;
+     padding: 20px;
+     width: calc(100% - 250px); /* Adjusted width to fill the remaining space */
+     display: flex;
+     justify-content: center;
+     align-items: center;
+     height: 100%;
+ }
+ 
+ .seance-test-content {
+     width: 130%; /* Adjust width to ensure it stays within the viewport */
+     max-width: 1200px; /* Optional, for better responsiveness */
+     padding: 20px;
+     margin-left: 17%;
+     background-color: #fff;
+     border-radius: 8px;
+     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+ }
+ 
+ h1 {
+     text-align: center;
+     margin-bottom: 30px;
+     color: #34495e;
+ }
+ 
+ table {
+     width: 100%;
+     border-collapse: collapse;
+ }
+ 
+ th, td {
+     padding: 10px;
+     text-align: center;
+     border: 1px solid #ccc;
+ }
+ 
+ /* Responsive Design */
+ @media (max-width: 768px) {
+     .sidebar {
+         width: 200px;
+     }
+ 
+     .dashboard-content {
+         margin-left: 200px;
+     }
+ 
+     .seance-test-content {
+         width: 90%; /* Ensure it's responsive on smaller screens */
+     }
+ 
+     .card-container {
+         justify-content: center;
+     }
+ 
+     .card {
+         width: 200px;
+     }
+ }
+ .action-buttons {
+             display: flex;
+             justify-content: space-around;
+ }
+ 
+ .action-buttons button {
+             background-color: #3498db;
+             color: white;
+             padding: 5px 15px;
+             border: none;
+             cursor: pointer;
+             border-radius: 5px;
+         }
+ 
+         .action-buttons button:hover {
+             background-color: #2980b9;
+         }
+         /* Style pour le bouton Annuler */
+ 
+ 
+         </style> <!-- Link to the external CSS -->
+</head>
+<body>
+    <div class="sidebar">
+        <h2>AGENT TEST Panel</h2>    
+        <a href="/test-dashboard"><i class="fas fa-clipboard-list"></i> Tests</a>
+        <a href="/statistics"><i class="fas fa-cogs"></i> Statistics</a>
+        <a href="/logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+
+    <div class="seance-test-content">
+        <h1>Liste des Séances de Test En Attente</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID Test</th>
+                    <th>Date</th>
+                   
+                    <th>Client</th>
+                    <th>Voiture</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="seance : ${seances}">
+                    <td th:text="${seance.idTest}"></td>
+                    <td th:text="${#dates.format(seance.dateTest, 'dd/MM/yyyy')}"></td>  
+                    <td th:text="${seance.client.id} + ' ' + ${seance.client.firstName} + ' ' + ${seance.client.lastName}"></td>
+                    <td th:text="${seance.voiture.id} + ' ' + ${seance.voiture.marque} + ' ' + ${seance.voiture.modele}"></td>
+                    <td class="action-buttons">
+                        <form action="/seance/confirm" method="post" style="display:inline;">
+                            <input type="hidden" name="seanceId" th:value="${seance.idTest}">
+                            <button type="submit">Confirmer</button>
+                        </form>
+                        <form action="/seance/cancel" method="post" style="display:inline;">
+                            <input type="hidden" name="seanceId" th:value="${seance.idTest}">
+                            <button type="submit" style="background-color: red; color: white;">Annuler</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h1 style="margin-top: 10%;">Liste des Séances Confirmées</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID Test</th>
+                    <th>Date</th>
+                    <th>Client</th>
+                    <th>Voiture</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="seance : ${confirmedSeances}">
+                    <td th:text="${seance.idTest}"></td>
+                    <td th:text="${#dates.format(seance.dateTest, 'dd/MM/yyyy')}"></td>
+                    <td th:text="${seance.client.id} + ' ' + ${seance.client.firstName} + ' ' + ${seance.client.lastName}"></td>
+                    <td th:text="${seance.voiture.id} + ' ' + ${seance.voiture.marque} + ' ' + ${seance.voiture.modele}"></td>
+                    <td class="action-buttons">
+                    
+                        
+                        <form action="/seance/completed" method="post" style="display:inline;">
+                            <input type="hidden" name="seanceId" th:value="${seance.idTest}">
+                            <button type="submit">Completed</button>
+                        </form>
+                        <form action="/seance/cancelcompleted" method="post" style="display:inline;">
+                            <input type="hidden" name="seanceId" th:value="${seance.idTest}">
+                            <button type="submit" style="background-color: red; color: white;">Annuler</button>
+                        </form>
+                </td>
+                </tr>
+                
+            </tbody>
+        </table>
+        <h1 style="margin-top: 7%;">Liste des Séances Annuler</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID Test</th>
+                    <th>Date</th>
+                    <th>Client</th>
+                    <th>Voiture</th>
+                    
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="seance : ${canceledSeances}">
+                    <td th:text="${seance.idTest}"></td>
+                    <td th:text="${#dates.format(seance.dateTest, 'dd/MM/yyyy')}"></td>
+                    <td th:text="${seance.client.id} + ' ' + ${seance.client.firstName} + ' ' + ${seance.client.lastName}"></td>
+                    <td th:text="${seance.voiture.id} + ' ' + ${seance.voiture.marque} + ' ' + ${seance.voiture.modele}"></td>
+                    
+                </tr>
+                
+            </tbody>
+        </table>
+    </div>
+
+    <div th:if="${message}" style="color: green;">
+        <p th:text="${message}"></p>
+    </div>
+    <div th:if="${error}" style="color: red;">
+        <p th:text="${error}"></p>
+    </div>
+</body>
+</html>

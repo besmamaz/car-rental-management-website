@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Dashboard - Auto Catalogue</title>
+    <link rel="stylesheet" th:href="@{/style/client.css}"> <!-- Check path for styles -->
+    </head>
+<body>
+    <header>
+        <div class="logo">AutoCatalogue</div>
+        <nav>
+            <ul>
+                <li><a href="/client-dashboard">Home</a></li>
+                <li><a href="/client-dashboard">catalogue</a></li>
+                <li sec:authorize="isAuthenticated()">
+                    <a th:href="@{/logout}">Logout</a>
+                </li>
+        
+                
+                
+            </ul>
+        </nav>
+    </header>
+    
+    <main>
+        <section class="welcome">
+            <h1>Welcome to AutoCatalogue</h1>
+            <p>Explore our wide range of cars and find your perfect match!</p>
+        </section>
+        
+        <section class="car-list">
+            <h2>Our Catalogue</h2>
+            <div class="car-container">
+                <!-- Display all cars in the catalogue -->
+                <div th:each="voiture : ${allVoitures}" class="car">
+                    <img th:src="${voiture.imageUrl}" alt="Image Voiture">
+                    <h3 th:text="${voiture.marque} + ' ' + ${voiture.modele}"></h3>
+                    <p th:text="${voiture.description}"></p>
+                    <p>Prix: <span th:text="${voiture.prix}"></span> €</p>
+                    <a th:href="@{/voitures/{id}(id=${voiture.id})}">Voir les détails</a> <!-- Link to car details -->
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <p>&copy; 2024 AutoCatalogue. All rights reserved.</p>
+    </footer>
+</body>
+</html>

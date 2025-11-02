@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>GERER LES COMMANDES</title>
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <link rel="stylesheet" href="styles.css"> <!-- Link to the external CSS -->
+        <style>
+            /* Reset global */
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+            
+            /* Global body styles */
+            body {
+                font-family: 'Arial', sans-serif;
+                background-color: #ecf0f1;
+                color: #2c3e50;
+                display: grid;
+                grid-template-columns: 200px auto; /* La barre latérale fait 200px, le reste est flexible */
+            }
+            
+            /* Sidebar styles */
+            .sidebar {
+                background-color: #2c3e50;
+                color: white;
+                padding: 20px 10px;
+                height: 100vh; /* La barre latérale prend toute la hauteur de l'écran */
+                box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+            }
+            
+            .sidebar h2 {
+                margin-bottom: 30px;
+                font-size: 22px;
+                text-align: center;
+            }
+            
+            .sidebar a {
+                color: white;
+                padding: 15px;
+                text-decoration: none;
+                display: flex;
+                align-items: center;
+                font-size: 18px;
+                margin-bottom: 10px;
+                transition: background-color 0.3s ease;
+                border-radius: 5px;
+            }
+            
+            .sidebar a:hover {
+                background-color: #34495e;
+            }
+            
+            .sidebar a i {
+                margin-right: 10px;
+            }
+            
+            /* Main content styles */
+            .main-content {
+                padding: 20px;
+            }
+            
+            /* Title styles */
+            .main-content h2 {
+                font-size: 28px;
+                color: #2c3e50;
+                margin-bottom: 20px;
+                text-align: center;
+            }
+            
+            /* Table container styles */
+            .table-container {
+                overflow-x: auto; /* Rendre le tableau défilable horizontalement */
+                margin-top: 20px;
+            }
+            
+            /* Table styles */
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                font-size: 16px;
+                text-align: left;
+            }
+            
+            table thead {
+                background-color: #34495e;
+                color: white;
+            }
+            
+            table th, table td {
+                padding: 12px 15px;
+                border: 1px solid #ddd;
+            }
+            
+            table tbody tr:nth-child(even) {
+                background-color: #f9f9f9;
+            }
+            
+            table tbody tr:hover {
+                background-color: #f1f1f1;
+            }
+            
+            table th {
+                text-align: center;
+            }
+            
+            table td {
+                text-align: center;
+            }
+            
+            /* Button styles */
+            button {
+                background-color: #3498db;
+                color: white;
+                border: none;
+                padding: 8px 12px;
+                border-radius: 5px;
+                cursor: pointer;
+                font-size: 14px;
+                transition: background-color 0.3s ease;
+            }
+            
+            button:hover {
+                background-color: #2980b9;
+            }
+            
+            button:disabled {
+                background-color: #bdc3c7;
+                cursor: not-allowed;
+            }
+            
+            /* Responsive Design */
+            @media (max-width: 768px) {
+                .sidebar {
+                    width: 180px; /* Réduction de la largeur de la barre latérale */
+                }
+            
+                .main-content {
+                    margin-left: 190px;
+                    width: calc(100% - 190px);
+                }
+            
+                table {
+                    font-size: 14px;
+                }
+            }
+            </style>
+            
+            
+    </head>
+<body>
+    <div class="sidebar">
+        <h2>AGENT TEST Panel</h2>    
+        <a href="/commandes"><i class="fas fa-clipboard-list"></i> Commandes</a>
+        <a href="/logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+    
+    <div class="main-content">
+        <h2>Liste des Commandes</h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID Commande</th>
+                        <th>Client</th>
+                        <th>Numero Telephone</th>
+                        <th>Voiture</th>
+                        <th>Wilaya</th>
+                        <th>Commune</th>
+                        <th>Date Commande</th>
+                        <th>Prix Totale</th>
+                        <th>Date Livraison</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="commande : ${commandes}">
+                        <td th:text="${commande.idCommande}"></td>
+                        <td th:text="${commande.user.firstName} + ' ' + ${commande.user.lastName}"></td>
+                        <td th:text="${commande.detailsCommande.tel}"></td>
+                        <td th:text="${commande.voiture.marque} + ' ' + ${commande.voiture.modele}"></td>
+                        <td th:text="${commande.detailsCommande.wilaya}"></td>
+                        <td th:text="${commande.detailsCommande.commune}"></td>
+                        <td th:text="${(commande.dateCommande)}"></td>
+                        <td th:text="${(commande.prixTotal)}"></td>
+                        <td th:text="${commande.detailsCommande.dateLivraison}"></td>
+                        <td th:text="${commande.statusCommande}"></td>
+                        <td>
+                            <form th:action="@{/confirmerCommande}" method="post">
+                                <input type="hidden" th:name="idCommande" th:value="${commande.idCommande}">
+                                <button type="submit" th:disabled="${commande.statusCommande != 'EN_ATTENTE'}">Confirmer</button>
+                            </form>
+                            <form th:action="@{/annulerCommande}" method="post">
+                                <input type="hidden" th:name="idCommande" th:value="${commande.idCommande}">
+                                <button type="submit" th:disabled="${commande.statusCommande != 'EN_ATTENTE'}">Annuler</button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+
+</body>
+</html>

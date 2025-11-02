@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Signup</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(145deg, #1e293b, #334155);
+            font-family: 'Arial', sans-serif;
+            color: #fff;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .card {
+            background: #1e293b;
+            border: none;
+            border-radius: 20px;
+            box-shadow: 5px 5px 15px #0f172a, -5px -5px 15px #475569;
+            padding: 30px;
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .form-control {
+            background: #0f172a;
+            border: none;
+            border-radius: 10px;
+            color: #fff;
+            box-shadow: inset 5px 5px 10px #0a0e14, inset -5px -5px 10px #1a2330;
+            padding: 10px;
+        }
+
+        .form-control:focus {
+            outline: none;
+            box-shadow: 0 0 8px #2563eb;
+        }
+
+        .btn-primary {
+            background: linear-gradient(145deg, #2563eb, #1e40af);
+            border: none;
+            border-radius: 8px;
+            color: #fff;
+            padding: 15px 30px; /* Bouton plus grand en hauteur et largeur */
+            font-size: 18px; /* Texte agrandi */
+            box-shadow: 3px 3px 12px #0f172a, -3px -3px 12px #475569;
+            transition: 0.3s ease-in-out;
+            width: auto; /* Largeur ajustée automatiquement en fonction du texte */
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(145deg, #1e40af, #2563eb);
+            transform: translateY(-3px); /* Moins de mouvement au survol */
+        }
+
+        .card-header {
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #93c5fd;
+            text-shadow: 0px 2px 2px #2563eb;
+        }
+
+        a {
+            text-decoration: none;
+            color: #93c5fd;
+        }
+
+        a:hover {
+            color: #2563eb;
+        }
+
+        .d-grid {
+            display: flex;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="card-header">Signup</div>
+        <form action="/signup" method="post">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <label for="firstName" class="form-label">First Name</label>
+                    <input type="text" id="firstName" name="firstName" class="form-control" placeholder="Enter your first name" required>
+                </div>
+                <div class="col-md-6">
+                    <label for="lastName" class="form-label">Last Name</label>
+                    <input type="text" id="lastName" name="lastName" class="form-control" placeholder="Enter your last name" required>
+                </div>
+                <div class="col-md-6">
+                    <label for="username" class="form-label">Username</label>
+                    <input type="text" id="username" name="username" class="form-control" placeholder="Choose a username" required>
+                </div>
+                <div class="col-md-6">
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" id="password" name="password" class="form-control" placeholder="Choose a strong password" required>
+                </div>
+                
+                <div class="col-md-6">
+                    <label for="phone" class="form-label">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" class="form-control" pattern="[0-9]{10}" placeholder="e.g., 0123456789" required>
+                </div>
+                <div class="col-md-12">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" id="email" name="email" class="form-control" placeholder="e.g., example@email.com" required>
+                </div>
+            </div>
+            <div class="d-grid mt-4 text-center">
+                <button type="submit" class="btn btn-primary">Sign Up</button>
+            </div>
+            <p class="text-danger mt-3" th:if="${error}" th:text="${error}"></p>
+        </form>
+        <div class="text-center mt-4">
+            <a href="/login">Already have an account? Login here</a>
+        </div>
+    </div>
+</body>
+</html>

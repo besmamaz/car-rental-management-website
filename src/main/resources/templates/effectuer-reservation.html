@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Effectuer Réservation de Test</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .reservation-container {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+            width: 400px;
+            max-width: 90%;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 24px;
+            color: #4CAF50;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        label {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 5px;
+            text-align: left;
+        }
+
+        input[type="date"],
+        input[type="time"] {
+            padding: 10px;
+            font-size: 16px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            width: 100%;
+            background-color: #f9f9f9;
+            transition: border-color 0.3s ease;
+        }
+
+        input[type="date"]:focus,
+        input[type="time"]:focus {
+            border-color: #4CAF50;
+            outline: none;
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        button:focus {
+            outline: none;
+        }
+
+        .reservation-container input,
+        .reservation-container button {
+            transition: transform 0.2s ease;
+        }
+
+        .reservation-container input:focus,
+        .reservation-container button:hover {
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .reservation-container {
+                width: 90%;
+                padding: 20px;
+            }
+
+            h2 {
+                font-size: 22px;
+            }
+
+            label {
+                font-size: 14px;
+            }
+
+            input[type="date"],
+            input[type="time"] {
+                font-size: 14px;
+                padding: 8px;
+            }
+
+            button {
+                font-size: 14px;
+                padding: 10px;
+            }
+        }
+    </style>
+
+</head>
+<body>
+    <div class="reservation-container">
+        <h2>Effectuer une Réservation de Test</h2>
+
+        <!-- Formulaire de réservation -->
+        <form th:action="@{/effectuer-reservation}" th:object="${seanceTest}" method="POST">
+            <input type="hidden" th:field="*{voiture.id}" />
+            <input type="hidden" th:field="*{client.id}" />
+
+            <!-- Sélection de la date -->
+            <div>
+                <label for="dateTest">Date du Test :</label>
+                <input 
+                    type="date" 
+                    th:field="*{dateTest}" 
+                    required 
+                    id="dateTest"
+                    min=""
+                />
+            </div>
+            <script>
+                // JavaScript to dynamically set the 'min' attribute
+                const dateTestInput = document.getElementById('dateTest');
+                const now = new Date();
+                
+                // Format the date as 'YYYY-MM-DD' for the 'date' input type
+                const year = now.getFullYear();
+                const month = String(now.getMonth() + 1).padStart(2, '0'); // Month is 0-based
+                const day = String(now.getDate()).padStart(2, '0');
+                
+                const formattedDate = `${year}-${month}-${day}`;
+                dateTestInput.min = formattedDate; // Set 'min' attribute to today's date
+            </script>
+            
+
+            <!-- Sélection de l'heure -->
+            <div>
+                <label for="timeTest">Heure du Test :</label>
+                <input type="time" id="timeTest" th:field="*{timeTest}" required />
+            </div>
+
+            <!-- Bouton de soumission -->
+            <div>
+                <button type="submit">Réserver le Test</button>
+            </div>
+        </form>
+
+    </div>
+</body>
+</html>

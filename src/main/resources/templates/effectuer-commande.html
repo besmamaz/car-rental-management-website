@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Effectuer Commande</title>
+    <style>/* General Body Styling */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f7fc;
+            margin: 0;
+            padding: 0;
+        }
+        
+        /* Payment Container Styling */
+        .payment-container {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            box-sizing: border-box;
+        }
+        
+        /* Heading Styling */
+        .payment-container h2 {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .payment-container h3 {
+            font-size: 18px;
+            color: #333;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        
+        /* Form Styling */
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Label Styling */
+        label {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 6px;
+        }
+        
+        /* Input Field Styling */
+        input[type="text"],
+        input[type="datetime-local"],
+        input[type="date"],
+        input[type="number"] {
+            padding: 12px;
+            margin-bottom: 18px;
+            font-size: 14px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            width: 100%;
+            box-sizing: border-box;
+            transition: border-color 0.3s ease;
+        }
+        
+        input[type="text"]:focus,
+        input[type="datetime-local"]:focus,
+        input[type="date"]:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+        
+        /* Submit Button Styling */
+        button[type="submit"] {
+            padding: 12px;
+            background-color: #3498db;
+            color: #fff;
+            font-size: 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        
+        button[type="submit"]:hover {
+            background-color: #2980b9;
+        }
+        
+        /* Responsive Design for Mobile */
+        @media (max-width: 600px) {
+            .payment-container {
+                padding: 15px;
+            }
+        
+            .payment-container h2 {
+                font-size: 20px;
+            }
+        
+            input[type="text"],
+            input[type="datetime-local"],
+            input[type="date"] {
+                padding: 10px;
+                font-size: 12px;
+            }
+        
+            button[type="submit"] {
+                font-size: 14px;
+            }
+        }
+        </style>
+</head>
+<body>
+    <div class="payment-container">
+        <h2>Effectuer une commande</h2>
+        <form th:action="@{/effectuer-commande}" th:object="${commande}" method="POST">
+            <!-- Champs cachés -->
+            <input type="hidden" th:field="*{voiture.id}" />
+            <input type="hidden" th:field="*{user.id}" />
+            <input type="hidden" th:field="*{acompte}" />
+            <input type="hidden" th:field="*{prixTotal}" />
+            <input type="hidden" th:field="*{dateCommande}" />
+
+            <!-- Details commande -->
+            <div>
+                <label for="wilaya">Wilaya</label>
+                <input type="text" th:field="*{detailsCommande.wilaya}" required />
+            </div>
+            <div>
+                <label for="commune">Commune</label>
+                <input type="text" th:field="*{detailsCommande.commune}" required />
+            </div>
+            <div>
+                <label for="tel">Téléphone</label>
+                <input type="text" th:field="*{detailsCommande.tel}" required />
+            </div>
+            <div>
+                <label for="dateLivraison">Date de Livraison</label>
+                <input 
+                    type="datetime-local" 
+                    th:field="*{detailsCommande.dateLivraison}" 
+                    required 
+                    id="dateLivraison"
+                    min=""
+                />
+            </div>
+            <script>
+                // JavaScript to dynamically set the 'min' attribute
+                const dateLivraisonInput = document.getElementById('dateLivraison');
+                const now = new Date();
+                const offset = now.getTimezoneOffset(); // Get timezone offset for accurate local time
+                const localDate = new Date(now.getTime() - offset * 60 * 1000);
+            
+                const formattedDate = localDate.toISOString().slice(0, 16); // Format as 'YYYY-MM-DDTHH:mm'
+                dateLivraisonInput.min = formattedDate; // Set 'min' attribute to the current date/time
+            </script>
+
+            <!-- Paiement -->
+            <h3>Informations de paiement</h3>
+            <table>
+                <tbody>
+                    <td><h4 style="color:red">u have to pay 10% of the total price:</h4></td>
+                    <td><h5 style="color:red " th:text="${commande.acompte}">€</h5></td>
+                </tbody>
+            </table>
+            <div>
+                <label for="numCarteBancaire">Numéro de Carte</label>
+                <input type="text" th:field="*{paiement.numCarteBancaire}" required />
+            </div>
+            <div>
+                <label for="cvv">CVV</label>
+                <input type="text" th:field="*{paiement.cvv}" required />
+            </div>
+            <div>
+                <label for="dateExpirationCarte">Date d'expiration</label>
+                <input 
+                    type="date" 
+                    th:field="*{paiement.dateExpirationCarte}" 
+                    required 
+                    id="dateExpirationCarte" 
+                    min=""
+                />
+            </div>
+            
+            <script>
+                // JavaScript to dynamically set the 'min' attribute for the expiration date
+                const dateExpirationInput = document.getElementById('dateExpirationCarte');
+                const today = new Date();
+                
+                // Format date as 'YYYY-MM-DD'
+                const formatttedDate = today.toISOString().slice(0, 10); // Get date in 'YYYY-MM-DD' format
+                dateExpirationInput.min = formatttedDate; // Set 'min' attribute to today's date
+            </script>
+            
+
+            <button type="submit">Commander</button>
+        </form>
+    </div>
+</body>
+</html>

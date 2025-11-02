@@ -1,0 +1,52 @@
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Détails de la Voiture</title>
+   
+    <link rel="stylesheet" th:href="@{/style/styles.css}"> <!-- Assurez-vous que ce chemin est correct -->
+
+        <!-- Ajouter Font Awesome pour les icônes -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    
+</head>
+<body>
+    <header>
+        <h1>Détails de la Voiture</h1>
+        <nav>
+            <ul>
+                <li><a href="/client-dashboard">Home</a></li>
+                <li><a href="/client-dashboard">Catalogue</a></li>
+                <li><a href="/logout">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section>
+        <div class="voiture-details">
+            <img th:src="${voiture.imageUrl}" alt="Image Voiture">
+            <h2 th:text="${voiture.marque} + ' ' + ${voiture.modele}"></h2>
+            <p>Description: <span th:text="${voiture.description}"></span></p>
+            <p>Prix: <span th:text="${voiture.prix}"></span> €</p>
+            <p>Options disponibles:</p>
+            <ul>
+                <li th:each="option : ${options}">
+                    <i class="fas fa-snowflake"></i> <!-- Icône de climatisation -->
+                    <span th:text="${option.name}"></span>
+                </li>
+            </ul>
+            <form th:action="@{/effectuer-commande/{id}(id=${voiture.id})}" method="get">
+                <button type="submit">Commander</button>
+            </form>
+            <form th:action="@{/effectuer-reservation/{voitureId}(voitureId=${voiture.id})}" method="get">
+                <button type="submit">Effectuer réservation de test</button>
+            </form>
+            
+            
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 AutoCatalogue. Tous droits réservés.</p>
+    </footer>
+</body>
+</html>

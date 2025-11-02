@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catalogue de Voitures</title>
+    <link rel="stylesheet" th:href="@{/style/nav.css}">
+    <link rel="stylesheet" th:href="@{/style/catalogue.css}">
+</head>
+<body>
+    <header>
+        <h1>Catalogue de Voitures</h1>
+        <nav>
+            <ul>
+                <li><a href="/client-dashboard">Home</a></li>
+                <li><a href="/client-dashboard">catalogue</a></li>
+                <li><a href="/logout">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section>
+        <h2>Catalogue de Voitures</h2>
+    
+        <!-- Formulaire pour filtrer par marque -->
+        <form action="/catalogue/marque" method="get">
+            <label for="marque">Filtrer par marque :</label>
+            <input type="text" id="marque" name="marque" placeholder="Ex: BMW, Mercedes" required>
+            <button type="submit">Rechercher</button>
+        </form>
+    
+        <h3 th:if="${selectedMarque}" th:text="'Voitures de marque : ' + ${selectedMarque}"></h3>
+    
+        <div class="car-container">
+            <!-- Affichage des voitures -->
+            <div th:each="voiture : ${voitures}" class="car">
+                <img th:src="${voiture.imageUrl}" alt="Image Voiture">
+                <h3 th:text="${voiture.marque} + ' ' + ${voiture.modele}"></h3>
+                <p th:text="${voiture.description}"></p>
+                <p>Prix: <span th:text="${voiture.prix}"></span> €</p>
+                <a th:href="@{/voitures/{id}(id=${voiture.id})}">Voir les détails</a>
+            </div>
+        </div>
+    </section>
+    
+
+    <footer>
+        <p>&copy; 2024 AutoCatalogue. Tous droits réservés.</p>
+    </footer>
+</body>
+</html>
